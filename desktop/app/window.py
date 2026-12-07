@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-window.py — главное окно, диалог «О программе» и точка входа.
+window.py — главное окно.
 """
 
 import sys
@@ -23,9 +23,7 @@ from app.pages.analytics import AnalyticsPage
 from app.pages.help import HelpPage
 
 
-# ============================================================
-# Диалог «О программе»
-# ============================================================
+# О программе
 class AboutDialog(QDialog):
     def __init__(self, ctx, parent=None):
         super().__init__(parent)
@@ -74,9 +72,7 @@ class AboutDialog(QDialog):
         lay.addWidget(btn)
 
 
-# ============================================================
 # Главное окно
-# ============================================================
 class MainWindow(QMainWindow):
     def __init__(self, ctx):
         super().__init__()
@@ -184,7 +180,6 @@ class MainWindow(QMainWindow):
         self.nav_items[0][0].setChecked(True)
         self._nav_changed(0, True)
 
-    # --------------------------------------------------------
     def _nav_changed(self, idx, checked):
         if not checked:
             return
@@ -220,9 +215,7 @@ class MainWindow(QMainWindow):
         e.accept()
 
 
-# ============================================================
 # Точка входа
-# ============================================================
 def main():
     app = QApplication(sys.argv)
     app.setApplicationName("Happiness Predictor")

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-widgets.py — кастомные виджеты (логотип, «аврора», спидометр,
+widgets.py — кастомные виджеты (логотип, спидометр,
 диаграмма) и UI-хелперы (карточки, кнопки, метрики).
 """
 
@@ -23,9 +23,7 @@ from app.theme import P, category_of, gauge_color, qcol, elide
 from app.icons import make_icon
 
 
-# ============================================================
-# Логотип и анимированная «аврора» в шапке
-# ============================================================
+# Логотип 
 class SunMark(QWidget):
     def __init__(self, size=34, parent=None):
         super().__init__(parent)
@@ -53,8 +51,7 @@ class SunMark(QWidget):
 
 
 class AuroraHeader(QWidget):
-    """Спокойная минималистичная шапка: ровный индиго-градиент,
-    тонкая линия снизу, без анимаций и свечения."""
+    """Шапка: риндиго-градиент."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -81,13 +78,11 @@ class AuroraHeader(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         w, h = self.width(), self.height()
-        # градиент шапки — как на скрине: #10221F → #17302B → #1C3A33
         g = QLinearGradient(0, 0, w, h)
         g.setColorAt(0.0, qcol("#10221F"))
         g.setColorAt(0.55, qcol("#17302B"))
         g.setColorAt(1.0, qcol("#1C3A33"))
         p.fillRect(self.rect(), QBrush(g))
-        # тонкая акцентная полоса слева (статичная)
         accent = QLinearGradient(0, 0, 0, h)
         accent.setColorAt(0, qcol(P["amber"], 90))
         accent.setColorAt(1, qcol(P["amber"], 0))
@@ -97,9 +92,7 @@ class AuroraHeader(QWidget):
         p.end()
 
 
-# ============================================================
-# Спидометр индекса счастья (0–10), анимируемая стрелка
-# ============================================================
+# Спидометр индекса счастья (0–10)
 class GaugeWidget(QWidget):
     valueChanged = Signal(float)
 
@@ -195,9 +188,7 @@ class GaugeWidget(QWidget):
         p.end()
 
 
-# ============================================================
 # Горизонтальная диаграмма (важность признаков / метрики моделей)
-# ============================================================
 class BarChartWidget(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -298,9 +289,7 @@ class BarChartWidget(QWidget):
         p.end()
 
 
-# ============================================================
 # UI-хелперы
-# ============================================================
 def make_card(title=None, subtitle=None):
     """Создаёт карточку-контейнер; возвращает (frame, layout)."""
     frame = QFrame()

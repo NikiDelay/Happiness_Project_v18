@@ -10,9 +10,7 @@ theme.py — палитра, константы и таблица стилей (
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFontMetrics
 
-# ============================================================
 # Признаки, диапазоны и пресеты стран
-# ============================================================
 NUMERIC_FEATURES = [
     "GDP_per_capita", "Social_support", "Healthy_life_expectancy",
     "Freedom", "Generosity", "Corruption",
@@ -58,9 +56,7 @@ PRESETS = {
 }
 WORLD_MEAN_FALLBACK = 5.385
 
-# ============================================================
-# Модели, доступные для выбора (создаются trainmodel/trainmodel.py)
-# ============================================================
+# Модели, доступные для выбора
 AVAILABLE_MODELS = {
     "Linear Regression": "happiness_linear_regression.joblib",
     "Ridge Regression": "happiness_ridge_regression.joblib",
@@ -68,15 +64,10 @@ AVAILABLE_MODELS = {
     "ElasticNet": "happiness_elasticnet.joblib",
     "Random Forest": "happiness_random_forest.joblib",
 }
-# Файл, который сохранялся в старых версиях trainmodel.py (модель по умолчанию)
 LEGACY_MODEL_FILE = "happiness_model.joblib"
-# Модель по умолчанию — лучшая по MAE в пояснительной записке
-DEFAULT_MODEL = "Ridge Regression"
+DEFAULT_MODEL = "Lineat Regression"
 
-# ============================================================
-# Палитра — цвета со скринa (старая сборка trainmodel/app.py):
-# тёмно-изумрудный фон + янтарный акцент
-# ============================================================
+# Палитра
 P = {
     "bg0": "#0A1614", "bg1": "#0A1614", "surface": "#10221F", "surface2": "#17302B",
     "line": "#24473F", "track": "#1B3831", "rowAlt": "#142925",
@@ -97,9 +88,7 @@ CATEGORIES = [
 ]
 
 
-# ============================================================
 # Вспомогательные функции оформления
-# ============================================================
 def category_of(score):
     """Возвращает (название, цвет) категории индекса счастья."""
     for lim, name, color in CATEGORIES:
@@ -136,9 +125,7 @@ def elide(text, width, font):
     return QFontMetrics(font).elidedText(text, Qt.ElideRight, max(10, width))
 
 
-# ============================================================
 # Тема оформления (QSS)
-# ============================================================
 QSS = f"""
 * {{ outline: none; }}
 QWidget {{

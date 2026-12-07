@@ -21,9 +21,9 @@ from app.theme import (
 )
 
 # Пути проекта
-APP_PKG_DIR = os.path.dirname(os.path.abspath(__file__))   # desktop/app
-ROOT_DIR = os.path.dirname(APP_PKG_DIR)                    # desktop/
-PROJECT_DIR = os.path.dirname(ROOT_DIR)                    # Курсовая ЯИИ/
+APP_PKG_DIR = os.path.dirname(os.path.abspath(__file__))   
+ROOT_DIR = os.path.dirname(APP_PKG_DIR)                   
+PROJECT_DIR = os.path.dirname(ROOT_DIR)                   
 TRAINMODEL_DIR = os.path.join(PROJECT_DIR, "trainmodel")
 
 # Каталоги, в которых ищутся артефакты (модели, данные, PNG-графики)
@@ -113,9 +113,7 @@ class AppContext:
 
         self.regions = sorted(f[len("Region_"):] for f in self.features if f.startswith("Region_"))
 
-    # --------------------------------------------------------
     # Свойства
-    # --------------------------------------------------------
     @property
     def ready(self):
         return bool(self.models) and self.scaler is not None and self.features is not None
@@ -142,9 +140,7 @@ class AppContext:
                 self.current_model_name)
         return self._metrics_cache[self.current_model_name]
 
-    # --------------------------------------------------------
     # Управление моделями
-    # --------------------------------------------------------
     def set_model(self, name):
         """Переключает активную модель. Возвращает True при успехе."""
         if name in self.models and name != self.current_model_name:
@@ -171,9 +167,7 @@ class AppContext:
             self.errors.append(f"Не удалось оценить модель {name}: {e}")
             return None
 
-    # --------------------------------------------------------
     # Прогноз и интерпретация
-    # --------------------------------------------------------
     def predict(self, values, region):
         row = dict(values)
         for f in self.features:

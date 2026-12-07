@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-icons.py — векторные иконки (рисуются QPainter, без внешних файлов)
+icons.py — векторные иконки 
 и кастомная стрелка для выпадающих списков / заголовков таблиц.
 """
 
@@ -21,10 +21,6 @@ def make_pixmap(name, color, size=18):
     pm.fill(Qt.transparent)
     p = QPainter(pm)
     p.setRenderHint(QPainter.Antialiasing)
-    # В текущем PySide6 (Qt6) QPainter на QPixmap с devicePixelRatio уже
-    # работает в логических координатах. Дополнительный scale(2) даёт
-    # итоговый 4x-масштаб: иконка уезжает вправо-вниз и обрезается.
-    # Координаты ниже заданы в единицах size (0..size) — масштаб не нужен.
     c = QColor(color) if not isinstance(color, QColor) else color
     pen = QPen(c, 1.7, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
     p.setPen(pen)
@@ -66,7 +62,6 @@ def make_pixmap(name, color, size=18):
         p.setBrush(c)
         p.drawEllipse(QPointF(m, s * .33), s * .035, s * .035)
     elif name == "help":
-        # Круг с вопросительным знаком — иконка «Справка»
         p.drawEllipse(QPointF(m, m), s * .38, s * .38)
         f = QFont("Segoe UI", int(s * 0.62), QFont.Bold)
         f.setStyleHint(QFont.SansSerif)
