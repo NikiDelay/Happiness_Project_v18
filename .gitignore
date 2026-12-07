@@ -1,3 +1,3 @@
 /bot
 /requirements-bot.txt
-/_pycache_
+/__pycache__/*
