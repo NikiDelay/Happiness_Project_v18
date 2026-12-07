@@ -1,4 +1,13 @@
 /bot
 /requirements-bot.txt
-/desktop/**/__pycache__/
-/trainmodel/**/__pycache__/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.joblib
+*.db
+*.png
